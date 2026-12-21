@@ -1,0 +1,16 @@
+@use '../../styles/surveys' as s;
+
+:host {
+  display: block;
+}
+
+// --ngx-surveys-gap spaces the questions, the messages and the button.
+.SurveyAnswerForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ngx-surveys-gap, 20px);
+
+  &-problem {
+    @include s.problem;
+  }
+}

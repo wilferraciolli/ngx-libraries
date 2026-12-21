@@ -1,0 +1,111 @@
+@let text_ = text();
+@if (questions().length === 0) {
+  <p class="SurveyQuestionList-meta">{{ text_.noQuestions }}</p>
+} @else {
+  <ol class="SurveyQuestionList">
+    @for (
+      question of questions();
+      track question.id;
+      let index = $index, first = $first, last = $last
+    ) {
+      <li class="SurveyQuestionList-item">
+        @if (editing() === index) {
+          <ngx-survey-question-editor
+            class="SurveyQuestionList-editor"
+            [question]="drafts()[index]"
+            [kinds]="kinds()"
+            (saved)="replace(index, $event)"
+            (cancelled)="editing.set(null)"
+          />
+        } @else {
+          <span class="SurveyQuestionList-number" aria-hidden="true">{{ index + 1 }}</span>
+          <div class="SurveyQuestionList-text">
+            <p class="SurveyQuestionList-question">{{ question.text }}</p>
+            <p class="SurveyQuestionList-meta">
+              {{ kindLabel(question.kind) }}
+              @if (!question.required) {
+                · {{ text_.optional }}
+              }
+            </p>
+            @if (question.options.length > 0) {
+              <ul class="SurveyQuestionList-options">
+                @for (option of question.options; track $index) {
+                  <li>{{ option }}</li>
+                }
+              </ul>
+            }
+          </div>
+          @if (editable()) {
+            <div class="SurveyQuestionList-actions">
+              <button
+                matIconButton
+                type="button"
+                [attr.aria-label]="text_.moveUp(index + 1)"
+                [matTooltip]="text_.moveUp(index + 1)"
+                [disabled]="first || saving()"
+                (click)="move(index, -1)"
+              >
+                <mat-icon aria-hidden="true">arrow_upward</mat-icon>
+              </button>
+              <button
+                matIconButton
+                type="button"
+                [attr.aria-label]="text_.moveDown(index + 1)"
+                [matTooltip]="text_.moveDown(index + 1)"
+                [disabled]="last || saving()"
+                (click)="move(index, 1)"
+              >
+                <mat-icon aria-hidden="true">arrow_downward</mat-icon>
+              </button>
+              <button
+                matIconButton
+                type="button"
+                [attr.aria-label]="text_.editQuestion(index + 1)"
+                [matTooltip]="text_.editQuestion(index + 1)"
+                [disabled]="saving()"
+                (click)="editing.set(index)"
+              >
+                <mat-icon aria-hidden="true">edit</mat-icon>
+              </button>
+              <button
+                matIconButton
+                type="button"
+                [attr.aria-label]="text_.removeQuestion(index + 1)"
+                [matTooltip]="text_.removeQuestion(index + 1)"
+                [disabled]="saving()"
+                (click)="remove(index)"
+              >
+                <mat-icon aria-hidden="true">delete</mat-icon>
+              </button>
+            </div>
+          }
+        }
+      </li>
+    }
+  </ol>
+}
+
+@if (editable()) {
+  @if (editing() === 'new') {
+    <div class="SurveyQuestionList-new">
+      <h3 class="SurveyQuestionList-subtitle">{{ text_.addQuestion }}</h3>
+      <ngx-survey-question-editor
+        [kinds]="kinds()"
+        (saved)="add($event)"
+        (cancelled)="editing.set(null)"
+      />
+    </div>
+  } @else {
+    <div>
+      <button
+        matButton="outlined"
+        type="button"
+        [disabled]="full() || saving()"
+        (click)="editing.set('new')"
+      >
+        <mat-icon aria-hidden="true">add</mat-icon>
+        {{ text_.addQuestion }}
+      </button>
+    </div>
+  }
+}

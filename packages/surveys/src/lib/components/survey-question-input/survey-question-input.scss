@@ -1,0 +1,179 @@
+@use '../../styles/surveys' as s;
+
+:host {
+  display: block;
+}
+
+.SurveyQuestionInput {
+  @include s.panel;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+
+  &.is-missing {
+    border-color: var(--mat-sys-error, #ba1a1a);
+  }
+
+  &-meta {
+    @include s.supporting-text;
+  }
+
+  // Floated, a legend is laid out as any other item of the fieldset's column, not on its border, and
+  // still names the fieldset.
+  &-legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+  }
+
+  &-text {
+    font: var(--mat-sys-title-medium, 500 1rem/1.5rem sans-serif);
+  }
+
+  &-number {
+    margin-inline-end: 4px;
+    color: var(--mat-sys-on-surface-variant, #444746);
+    font: var(--mat-sys-title-medium, 500 1rem/1.5rem sans-serif);
+  }
+
+  &-optional {
+    @include s.badge;
+    margin-inline-start: 8px;
+    vertical-align: middle;
+  }
+
+  // Five labelled choices across, each a whole target.
+  &-scale {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  // Eleven numbers: two rows on a phone, one from a tablet.
+  &-nps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+
+    @include s.up-sm {
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+    }
+  }
+
+  &-radio {
+    @include s.visually-hidden;
+  }
+
+  &-point {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    min-height: 72px;
+    padding: 8px 4px;
+    border: 1px solid var(--mat-sys-outline-variant, #c4c7c5);
+    border-radius: var(--mat-sys-corner-medium, 12px);
+    background: var(--mat-sys-surface, #f8fafa);
+    color: var(--mat-sys-on-surface, #191c1d);
+    text-align: center;
+    cursor: pointer;
+
+    &.is-number {
+      justify-content: center;
+      min-height: 48px;
+    }
+
+    &:hover {
+      border-color: var(--mat-sys-outline, #747878);
+    }
+
+    &:has(:checked) {
+      border-color: var(--ngx-surveys-selected-border, var(--mat-sys-primary, #4f5bd5));
+      background: var(--ngx-surveys-selected, var(--mat-sys-primary-container, #e0e0ff));
+      color: var(--ngx-surveys-on-selected, var(--mat-sys-on-primary-container, #00006e));
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--mat-sys-primary, #4f5bd5);
+      outline-offset: 2px;
+    }
+  }
+
+  &-pointNumber {
+    font: var(--mat-sys-title-medium, 500 1rem/1.5rem sans-serif);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &-pointLabel {
+    font: var(--mat-sys-label-small, 500 0.6875rem/1rem sans-serif);
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  &-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--mat-sys-outline-variant, #c4c7c5);
+    border-radius: var(--mat-sys-corner-medium, 12px);
+    font: var(--mat-sys-body-large, 400 1rem/1.5rem sans-serif);
+    cursor: pointer;
+
+    input {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--mat-sys-primary, #4f5bd5);
+    }
+
+    &:has(:checked) {
+      border-color: var(--ngx-surveys-selected-border, var(--mat-sys-primary, #4f5bd5));
+      background: var(--ngx-surveys-selected, var(--mat-sys-primary-container, #e0e0ff));
+    }
+  }
+
+  &-words {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 96px;
+    padding: 12px;
+    border: 1px solid var(--mat-sys-outline, #747878);
+    border-radius: var(--mat-sys-corner-small, 8px);
+    background: var(--mat-sys-surface, #f8fafa);
+    color: var(--mat-sys-on-surface, #191c1d);
+    font: var(--mat-sys-body-large, 400 1rem/1.5rem sans-serif);
+    resize: vertical;
+
+    &:focus-visible {
+      outline: 2px solid var(--mat-sys-primary, #4f5bd5);
+      outline-offset: 0;
+      border-color: transparent;
+    }
+  }
+
+  &-problem {
+    @include s.problem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .SurveyQuestionInput-point,
+  .SurveyQuestionInput-choice {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+}

@@ -3,6 +3,23 @@
 Working notes on what's outstanding across the monorepo. Not published anywhere, just a
 scratchpad so we don't lose track between sessions. Update as items land or priorities shift.
 
+## `ngx-surveys` 1.0.0: surveys about anything — built 2026-12-21, not published
+
+Extracted from Crewly's staff surveys (the user, 2026-12-21: "more than just on this app ... a survey
+for anything really"), as the Angular side of `wiltech-labs-surveys` (py-libraries, also 1.0.0, also
+unpublished). Five components: `SurveyAnswerForm` and `SurveyQuestionInput` (answering, on a phone
+first), `SurveyQuestionList` and `SurveyQuestionEditor` (a draft's questions, on `ngx-forms`),
+`SurveyQuestionResult` (one question's results). Words through `NGX_SURVEYS_TEXT` (partial, English by
+default); colours through `--ngx-surveys-*`. Stories under `ngx-surveys/` in Storybook; a row in the
+conventions' library table.
+
+- [ ] Review, build (after `ngx-forms`) and publish 1.0.0 from `packages/surveys/dist`.
+- [ ] Crewly switches to it with `wiltech-labs-surveys`: its `question-input`, `question-result`,
+      `forms/question-form` and the inside of `survey-answer` and `survey-questions` go; its
+      translations fill `NGX_SURVEYS_TEXT`. The switch is drafted and checked against this package.
+- Later, as an app needs them: kinds beyond the four (with `wiltech-labs-surveys`), a group-results
+  table, a showcase page.
+
 ## `ngx-graphs` 1.0.1: missing values and a bounded axis — built 2026-12-21, not published
 
 - A series value may be `null`: no bar or slice, a gap in a line (a lone value between two gaps gets a

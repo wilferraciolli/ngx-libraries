@@ -1,0 +1,22 @@
+<form class="SurveyAnswerForm" novalidate (submit)="$event.preventDefault(); send()">
+  @for (question of questions(); track question.id; let index = $index) {
+    <ngx-survey-question-input
+      [question]="question"
+      [number]="index + 1"
+      [language]="language()"
+      [value]="given()[question.id]"
+      [missing]="tried() && missing().has(question.id)"
+      (answered)="give(question, $event)"
+    />
+  }
+
+  @if (problem(); as message) {
+    <p class="SurveyAnswerForm-problem" role="alert">{{ message }}</p>
+  }
+  @if (tried() && missing().size > 0) {
+    <p class="SurveyAnswerForm-problem" role="alert">{{ text().missingCount(missing().size) }}</p>
+  }
+  <div>
+    <button matButton="filled" type="submit" [disabled]="saving()">{{ text().send }}</button>
+  </div>
+</form>

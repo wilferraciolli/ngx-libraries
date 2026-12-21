@@ -1,0 +1,72 @@
+// What this package's components share. Colours, type and shape come from the app's Material 3
+// tokens, through `--ngx-surveys-*` overrides, with a hex fallback last so an unthemed app still reads.
+
+$sm: 600px;
+
+@mixin up-sm {
+  @media (min-width: $sm) {
+    @content;
+  }
+}
+
+// A question's card, as the house panel: a hairline, a large corner, the lowest container.
+@mixin panel {
+  padding: var(--ngx-surveys-panel-padding, 16px);
+  border: 1px solid var(--ngx-surveys-panel-border, var(--mat-sys-outline-variant, #c4c7c5));
+  border-radius: var(--ngx-surveys-panel-radius, var(--mat-sys-corner-large, 16px));
+  background: var(--ngx-surveys-panel-background, var(--mat-sys-surface-container-lowest, #ffffff));
+
+  @include up-sm {
+    padding: var(--ngx-surveys-panel-padding, 24px);
+  }
+}
+
+@mixin supporting-text {
+  margin: 0;
+  font: var(--mat-sys-body-medium, 400 0.875rem/1.25rem sans-serif);
+  letter-spacing: var(--mat-sys-body-medium-tracking, normal);
+  color: var(--mat-sys-on-surface-variant, #444746);
+}
+
+@mixin badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--mat-sys-corner-full, 9999px);
+  background: var(--mat-sys-surface-container-high, #e6e8e9);
+  color: var(--mat-sys-on-surface, #191c1d);
+  font: var(--mat-sys-label-medium, 500 0.75rem/1rem sans-serif);
+  white-space: nowrap;
+}
+
+@mixin number-chip($size: 24px) {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: var(--mat-sys-surface-container-high, #e6e8e9);
+  font: var(--mat-sys-label-small, 500 0.6875rem/1rem sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+// Read by screen readers, not shown.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin problem {
+  margin: 0;
+  color: var(--mat-sys-error, #ba1a1a);
+  font: var(--mat-sys-body-medium, 400 0.875rem/1.25rem sans-serif);
+}

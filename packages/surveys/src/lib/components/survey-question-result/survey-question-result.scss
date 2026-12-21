@@ -1,0 +1,189 @@
+@use '../../styles/surveys' as s;
+
+// The three parts a scale or an NPS splits into: a diverging pair around a grey, checked for colour
+// blindness and contrast on a light and a dark panel. The favourable end is the brand (the app's first
+// chart colour, if it has one); the red is lighter on dark. Apps set the `--ngx-surveys-*` colours to
+// match their own palette.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  --_unfavourable: var(--ngx-surveys-unfavourable, light-dark(#ec4647, #eb6263));
+  --_neutral: var(--ngx-surveys-neutral, var(--mat-sys-outline-variant, #c4c7c5));
+  --_favourable: var(--ngx-surveys-favourable, var(--mat-sys-primary, #4f5bd5));
+}
+
+.SurveyQuestionResult {
+  &-meta {
+    @include s.supporting-text;
+  }
+
+  &-tooFew {
+    @include s.supporting-text;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    mat-icon {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      font-size: 20px;
+    }
+  }
+
+  &-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &-number {
+    @include s.number-chip(24px);
+  }
+
+  &-text {
+    margin: 0;
+    font: var(--mat-sys-title-small, 500 0.875rem/1.25rem sans-serif);
+  }
+
+  &-hidden {
+    @include s.visually-hidden;
+  }
+
+  // A thin segmented bar: one whole, its parts in order with a 2px gap of the panel between them.
+  &-bar {
+    display: flex;
+    gap: 2px;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  &-part {
+    flex: 1 1 0;
+    min-width: 2px;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+  }
+
+  &-part,
+  &-swatch {
+    &.is-unfavourable,
+    &.is-detractors {
+      background: var(--_unfavourable);
+    }
+
+    &.is-neutral,
+    &.is-passives {
+      background: var(--_neutral);
+    }
+
+    &.is-favourable,
+    &.is-promoters {
+      background: var(--_favourable);
+    }
+  }
+
+  &-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    font: var(--mat-sys-body-medium, 400 0.875rem/1.25rem sans-serif);
+  }
+
+  &-figure {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    &.is-strong {
+      font-weight: 600;
+    }
+  }
+
+  &-swatch {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  // A choice: a meter list, its bars on one baseline; the bar drops under the option where it's narrow.
+  &-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label percent'
+      'track track';
+    align-items: center;
+    gap: 4px 12px;
+
+    @include s.up-sm {
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 3rem;
+      grid-template-areas: 'label track percent';
+    }
+  }
+
+  &-optionLabel {
+    grid-area: label;
+    font: var(--mat-sys-body-medium, 400 0.875rem/1.25rem sans-serif);
+  }
+
+  &-track {
+    grid-area: track;
+    display: block;
+    height: 12px;
+  }
+
+  &-fill {
+    display: block;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: var(--_favourable);
+  }
+
+  &-percent {
+    position: relative;
+    grid-area: percent;
+    text-align: end;
+    font: var(--mat-sys-body-medium, 400 0.875rem/1.25rem sans-serif);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &-comments {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 12px;
+      border-inline-start: 3px solid var(--mat-sys-outline-variant, #c4c7c5);
+    }
+  }
+
+  &-comment {
+    margin: 0;
+    max-width: 70ch;
+    white-space: pre-line;
+    font: var(--mat-sys-body-medium, 400 0.875rem/1.25rem sans-serif);
+  }
+}

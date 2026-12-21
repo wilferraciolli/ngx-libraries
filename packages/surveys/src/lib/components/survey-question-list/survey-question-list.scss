@@ -1,0 +1,80 @@
+@use '../../styles/surveys' as s;
+
+// No panel of its own: the list sits in the app's section, under its title.
+// --ngx-surveys-gap spaces the list, the new question's form and the add button.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ngx-surveys-gap, 20px);
+}
+
+.SurveyQuestionList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &-subtitle {
+    margin: 0;
+    font: var(--mat-sys-title-small, 500 0.875rem/1.25rem sans-serif);
+  }
+
+  &-meta {
+    @include s.supporting-text;
+  }
+
+  &-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 12px;
+    padding: 12px 0;
+
+    & + & {
+      border-top: 1px solid var(--mat-sys-outline-variant, #c4c7c5);
+    }
+  }
+
+  &-editor {
+    flex: 1 1 100%;
+  }
+
+  &-number {
+    @include s.number-chip(28px);
+    font: var(--mat-sys-label-medium, 500 0.75rem/1rem sans-serif);
+  }
+
+  &-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &-question {
+    margin: 0;
+    font: var(--mat-sys-body-large, 400 1rem/1.5rem sans-serif);
+  }
+
+  &-options {
+    margin: 4px 0 0;
+    padding-inline-start: 20px;
+    font: var(--mat-sys-body-medium, 400 0.875rem/1.25rem sans-serif);
+  }
+
+  &-actions {
+    display: flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  &-new {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ngx-surveys-gap, 20px);
+    padding-top: var(--ngx-surveys-gap, 20px);
+    border-top: 1px solid var(--mat-sys-outline-variant, #c4c7c5);
+  }
+}

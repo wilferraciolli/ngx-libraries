@@ -1,0 +1,88 @@
+@let item = question();
+<fieldset
+  class="SurveyQuestionInput"
+  [id]="'ngx-survey-question-' + item.id"
+  [class.is-missing]="missing()"
+  [attr.aria-describedby]="missing() ? 'ngx-survey-missing-' + item.id : null"
+>
+  <legend class="SurveyQuestionInput-legend">
+    <span class="SurveyQuestionInput-number">{{ number() }}.</span>
+    <span class="SurveyQuestionInput-text" [attr.lang]="language()">{{ item.text }}</span>
+    @if (!item.required) {
+      <span class="SurveyQuestionInput-optional">{{ text().optional }}</span>
+    }
+  </legend>
+
+  @switch (item.kind) {
+    @case ('SCALE') {
+      <div class="SurveyQuestionInput-scale">
+        @for (point of scale; track point) {
+          <label class="SurveyQuestionInput-point">
+            <input
+              class="SurveyQuestionInput-radio"
+              type="radio"
+              [name]="item.id"
+              [value]="point"
+              [checked]="value() === point"
+              (change)="answered.emit(point)"
+            />
+            <span class="SurveyQuestionInput-pointNumber" aria-hidden="true">{{ point }}</span>
+            <span class="SurveyQuestionInput-pointLabel">{{ text().scale[point - 1] }}</span>
+          </label>
+        }
+      </div>
+    }
+    @case ('NPS') {
+      <div class="SurveyQuestionInput-nps" [attr.aria-describedby]="'ngx-survey-ends-' + item.id">
+        @for (point of nps; track point) {
+          <label class="SurveyQuestionInput-point is-number">
+            <input
+              class="SurveyQuestionInput-radio"
+              type="radio"
+              [name]="item.id"
+              [value]="point"
+              [checked]="value() === point"
+              (change)="answered.emit(point)"
+            />
+            <span class="SurveyQuestionInput-pointNumber">{{ point }}</span>
+          </label>
+        }
+      </div>
+      <p class="SurveyQuestionInput-meta" [id]="'ngx-survey-ends-' + item.id">
+        {{ text().npsEnds }}
+      </p>
+    }
+    @case ('CHOICE') {
+      <div class="SurveyQuestionInput-choices">
+        @for (option of item.options; track $index; let place = $index) {
+          <label class="SurveyQuestionInput-choice">
+            <input
+              type="radio"
+              [name]="item.id"
+              [value]="place"
+              [checked]="value() === place"
+              (change)="answered.emit(place)"
+            />
+            <span [attr.lang]="language()">{{ option }}</span>
+          </label>
+        }
+      </div>
+    }
+    @default {
+      <textarea
+        class="SurveyQuestionInput-words"
+        rows="4"
+        [attr.aria-label]="item.text"
+        [maxLength]="maxText"
+        [value]="value() ?? ''"
+        (input)="write($event)"
+      ></textarea>
+    }
+  }
+
+  @if (missing()) {
+    <p class="SurveyQuestionInput-problem" [id]="'ngx-survey-missing-' + item.id">
+      {{ text().missing }}
+    </p>
+  }
+</fieldset>

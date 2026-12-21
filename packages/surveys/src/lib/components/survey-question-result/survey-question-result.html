@@ -1,0 +1,70 @@
+@let item = result();
+<div class="SurveyQuestionResult-head">
+  <span class="SurveyQuestionResult-number" aria-hidden="true">{{ number() }}</span>
+  <p class="SurveyQuestionResult-text">{{ item.text }}</p>
+</div>
+<p class="SurveyQuestionResult-meta">{{ text().answered(item.answered) }}</p>
+
+@if (!item.shown) {
+  <p class="SurveyQuestionResult-tooFew">
+    <mat-icon aria-hidden="true">visibility_off</mat-icon>
+    {{ text().hidden(minimum()) }}
+  </p>
+} @else if (item.kind === 'SCALE' || item.kind === 'NPS') {
+  <div class="SurveyQuestionResult-bar" role="img" [attr.aria-label]="partsLabel()">
+    @for (part of parts(); track part.key) {
+      @if (part.percent > 0) {
+        <span
+          class="SurveyQuestionResult-part"
+          [class]="'is-' + part.key"
+          [style.flex-grow]="part.percent"
+          [matTooltip]="partText(part)"
+        ></span>
+      }
+    }
+  </div>
+  <p class="SurveyQuestionResult-figures">
+    @for (part of parts(); track part.key) {
+      <span class="SurveyQuestionResult-figure">
+        <span class="SurveyQuestionResult-swatch" [class]="'is-' + part.key"></span>
+        {{ partText(part) }}
+      </span>
+    }
+    @if (item.kind === 'SCALE' && item.average !== null) {
+      <span class="SurveyQuestionResult-figure is-strong">{{ average(item.average) }}</span>
+    }
+    @if (item.kind === 'NPS' && item.score !== null) {
+      <span class="SurveyQuestionResult-figure is-strong">{{ score(item.score) }}</span>
+    }
+  </p>
+} @else if (item.kind === 'CHOICE') {
+  <ul class="SurveyQuestionResult-options">
+    @for (option of item.options; track $index) {
+      <li class="SurveyQuestionResult-option" [matTooltip]="optionText(option)">
+        <span class="SurveyQuestionResult-optionLabel">{{ option.label }}</span>
+        <span class="SurveyQuestionResult-track" aria-hidden="true">
+          <span class="SurveyQuestionResult-fill" [style.width.%]="option.percent"></span>
+        </span>
+        <span class="SurveyQuestionResult-percent">
+          <span class="SurveyQuestionResult-hidden">{{ optionText(option) }}</span>
+          <span aria-hidden="true">{{ option.percent }}%</span>
+        </span>
+      </li>
+    }
+  </ul>
+} @else {
+  @if (item.comments.length === 0) {
+    <p class="SurveyQuestionResult-meta">{{ text().noComments }}</p>
+  } @else {
+    <ul class="SurveyQuestionResult-comments">
+      @for (comment of item.comments; track $index) {
+        <li>
+          <p class="SurveyQuestionResult-comment">{{ comment.text }}</p>
+          @if (comment.name) {
+            <p class="SurveyQuestionResult-meta">{{ comment.name }}</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+}

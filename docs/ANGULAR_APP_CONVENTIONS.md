@@ -199,6 +199,7 @@ covers yet: propose it as a new package or an addition to an existing one.
 | Expandable section / static card              | `ngx-components`      | `Panel` (`mat-expansion-panel`), `Card` (`mat-card`)                                                                                                   | Hand-written `mat-expansion-panel`/`mat-card` header markup per app                                  |
 | Day / week / month calendar                   | `ngx-calendar`        | `Calendar`, `CalendarEvent`, `CalendarEventMapper`                                                                                                     | Direct FullCalendar / angular-calendar use, an app-local agenda list                                 |
 | Org chart                                     | `ngx-organization`    | `OrganizationChart`, `OrgItem`, `OrgChartStore`                                                                                                        | Hand-drawn org trees, direct org-chart library use                                                   |
+| Surveys (asking, answering, results)          | `ngx-surveys`         | `SurveyAnswerForm`, `SurveyQuestionList`, `SurveyQuestionResult`, `NGX_SURVEYS_TEXT`                                                                   | App-local question inputs, result bars and question editors                                          |
 | Shared Sass (breakpoints, spacing, UI mixins) | `ngx-styles`          | `@use 'breakpoints'`/`'spacing'`/`'ui'` from `stylePreprocessorOptions.includePaths`                                                                   | A `src/styles/_breakpoints.scss`/`_spacing.scss`/`_ui.scss` copy-pasted per app                      |
 
 ### Setup
@@ -554,6 +555,16 @@ provideAuth({                                                // ngx-auth
 - Add `panzoom` to `angular.json`'s `allowedCommonJsDependencies`.
 - Read-only for now: a card click opens a modeless, minimizable left-hand `ngx-modals` panel (the
   chart stays usable; another click swaps its content) and emits `nodeSelect`.
+
+**`ngx-surveys`**
+
+- The API side is `wiltech-labs-surveys` (py-libraries): its JSON is what these components read and emit.
+  The app keeps the tables, whom a survey goes to and who reads its results.
+- `SurveyAnswerForm` emits the answers; the app sends them and shows its own thanks.
+  `SurveyQuestionList` emits every question after each change; the app saves them.
+  `SurveyQuestionResult` shows one question's results. The minimum group is the API's job.
+- Words come from `NGX_SURVEYS_TEXT`, a resolver, partial or whole; wire it to `ngx-translations`.
+  Match the results' colours with `--ngx-surveys-unfavourable`, `-neutral` and `-favourable`.
 
 **`ngx-notifications`**
 
