@@ -45,4 +45,5 @@ src/lib/
 - **`signedScore` writes its own sign** ("+", "−"): ng-packagr's `lib` has no `signDisplay`.
 - **No group chart.** A breakdown's chart belongs with the app's page (Crewly draws it with
   `ngx-graphs`); depending on `ngx-graphs` isn't sanctioned.
-- Version `1.0.0` for the first release.
+- `1.0.1` is the first usable release: 1.0.0 was published from the source folder (no build, a
+  `file:` dependency). `prepublishOnly` now stops `npm publish` outside `dist/`.

@@ -148,7 +148,8 @@ exported for an app's own views and tests.
 
 ## Status
 
-1.0.0, built 2026-12-21 from Crewly's staff surveys, not yet published. Crewly is its first app.
+1.0.1, built 2026-12-21 from Crewly's staff surveys. Crewly is its first app. Don't install 1.0.0: it
+was published from the source folder and can't be installed.
 
 ## Publishing
 
@@ -164,6 +165,9 @@ cat packages/surveys/dist/package.json   # check: "@wiltech-labs/ngx-forms": "^1
 cd packages/surveys/dist
 npm publish
 ```
+
+`npm publish` in `packages/surveys` itself stops with a message (`prepublishOnly`): the source folder has no
+entry points and a `file:` dependency, and npm never lets a version number be used twice.
 
 Bump the version in `packages/surveys/package.json` first for every release after 1.0.0 (a patch
 for a fix or an addition).

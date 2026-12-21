@@ -1,6 +1,6 @@
 {
   "name": "@wiltech-labs/ngx-surveys",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared Angular surveys about anything: answer a survey's questions on a phone, write and order a draft's questions, and show each question's results, in the JSON wiltech-labs-surveys sends.",
   "license": "Apache-2.0",
   "sideEffects": false,
@@ -21,6 +21,7 @@
   "scripts": {
     "build": "ng-packagr -p ng-package.json",
     "postbuild": "node ../../scripts/fix-dist-file-deps.js .",
+    "prepublishOnly": "node ../../scripts/publish-from-dist.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
