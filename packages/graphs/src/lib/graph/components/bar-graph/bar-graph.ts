@@ -34,17 +34,23 @@ export class BarGraph {
   );
 
   protected readonly options: Signal<ChartConfiguration<'bar'>['options']> = computed(() =>
-    graphOptions<'bar'>(this.theme(), 'category', this.graphDef().series.length, {
-      datasets: {
-        bar: {
-          maxBarThickness: 24,
-          borderRadius: { topLeft: 4, topRight: 4 },
-          borderSkipped: 'start',
-          categoryPercentage: 0.8,
-          barPercentage: 0.9,
+    graphOptions<'bar'>(
+      this.theme(),
+      'category',
+      this.graphDef().series.length,
+      {
+        datasets: {
+          bar: {
+            maxBarThickness: 24,
+            borderRadius: { topLeft: 4, topRight: 4 },
+            borderSkipped: 'start',
+            categoryPercentage: 0.8,
+            barPercentage: 0.9,
+          },
         },
       },
-    }),
+      this.graphDef().max,
+    ),
   );
 
   protected readonly table = computed(() => toGraphTable(this.graphDef()));

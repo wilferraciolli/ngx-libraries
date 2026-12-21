@@ -34,9 +34,13 @@ export class RadarGraph {
   );
 
   protected readonly options: Signal<ChartConfiguration<'radar'>['options']> = computed(() =>
-    graphOptions<'radar'>(this.theme(), 'radial', this.graphDef().series.length, {
-      datasets: { radar: { fill: false, borderWidth: 2, pointRadius: 4, pointHoverRadius: 5 } },
-    }),
+    graphOptions<'radar'>(
+      this.theme(),
+      'radial',
+      this.graphDef().series.length,
+      { datasets: { radar: { fill: false, borderWidth: 2, pointRadius: 4, pointHoverRadius: 5 } } },
+      this.graphDef().max,
+    ),
   );
 
   protected readonly table = computed(() => toGraphTable(this.graphDef()));

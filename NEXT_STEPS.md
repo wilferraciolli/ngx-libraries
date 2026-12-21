@@ -3,7 +3,28 @@
 Working notes on what's outstanding across the monorepo. Not published anywhere, just a
 scratchpad so we don't lose track between sessions. Update as items land or priorities shift.
 
-## `ngx-auth` 1.0.4 and `ngx-forms` 1.0.8: sign-up — built 2026-11-25, not published
+## `ngx-graphs` 1.0.1: missing values and a bounded axis — built 2026-12-21, not published
+
+- A series value may be `null`: no bar or slice, a gap in a line (a lone value between two gaps gets a
+  marker), a dash in the "Show data" table; the canvas summary skips it and counts it. Before, a
+  week with too few answers to show could only be drawn as 0, or dropped from the axis.
+- `graphConfig().max(n)` / `GraphDef.max`: the value axis ends at `n`, from 0 (bar, line, radar),
+  for a bounded measure: a percentage, a 1-to-5 score.
+- A bar or line graph's value axis has at most six ticks (chart.js's default is eleven): 0, 20 … 100
+  rather than every 10, so the grid stays recessive. Category labels never tilt: on a narrow
+  screen every other one is left out instead (each is still in the tooltip and the table).
+  Existing graphs get both.
+- README: Missing values, A bounded value axis. Storybook: LineGraph "Missing values, bounded
+  scale", BarGraph "Bounded percentage, one missing".
+- For Crewly's charts in staff surveys and check-ins, which carry a `TEMPORARY` stand-in
+  (`crewly-ui/src/app/shared/graphs/bounded-graph.ts`) that works on 1.0.0.
+- [ ] Review, build and publish 1.0.1; then Crewly requires `^1.0.1`, builds with `.max()` and
+      `null` directly, and deletes the stand-in.
+- Still English whatever the app's language: the canvas `aria-label` summary ("Highest …, lowest
+  …"); only "Show data" goes through `NGX_GRAPHS_TEXT`. Numbers in tooltips and ticks follow
+  the browser's locale, not the app's.
+
+## `ngx-auth` 1.0.4 and `ngx-forms` 1.0.8: sign-up — published 2026-11-25
 
 - `ngx-auth`: `AuthStore.signUp(redirectUrl = this page)`, the Account Portal's sign-up page (Clerk's
   `redirectToSignUp`), beside `signIn()`. README: Sign in / sign out.
@@ -11,10 +32,9 @@ scratchpad so we don't lose track between sessions. Update as items land or prio
   Cloudflare Turnstile's widget, the script loaded once per page and rendered explicitly; `token`
   emits the token, then `null` when it expires or fails; `reset()` after a refused submit. README:
   Turnstile. The server side is `wiltech-labs-core` 1.1.5's `get_turnstile`.
-- For Crewly's self-serve sign-up (build plan 3.1), which carries `TEMPORARY` stand-ins:
-  `crewly-ui/src/app/core/auth/sign-up.ts` (`signUp`) and `crewly-ui/src/app/shared/turnstile/`.
-- [ ] Review, build and publish both; then Crewly requires `^1.0.4` and `^1.0.8` and deletes the
-  stand-ins.
+- [x] Built and published both. Crewly requires `^1.0.4` and `^1.0.8` for its self-serve sign-up
+      (build plan 3.1); its `TEMPORARY` stand-ins (`core/user/sign-up.ts`, `shared/turnstile/`) are
+      deleted.
 
 ## `ngx-translations` 1.0.6: a language can translate an area in part — published 2026-11-24
 
@@ -23,7 +43,7 @@ scratchpad so we don't lose track between sessions. Update as items land or prio
   and an area the locale doesn't translate at all shows in the default. `TranslationsService`'s
   `loadAreaIn` / `loadOneArea`; the `TranslationArea` docs and the README say so.
 - [x] Built and published 1.0.6. Crewly requires ^1.0.6 for its employee screens in Nepali (build
-  plan 2.6); its `TEMPORARY` stand-in (`withEnglishUnderneath`) is deleted.
+      plan 2.6); its `TEMPORARY` stand-in (`withEnglishUnderneath`) is deleted.
 
 ## `ngx-translations` 1.0.5: the API answers in the user's language — published 2026-11-24
 
@@ -31,7 +51,7 @@ scratchpad so we don't lose track between sessions. Update as items land or prio
   doesn't set itself), so an API answers in the app's language. CORS-safelisted, so no preflight.
   The Python side is `wiltech-labs-core` 1.1.3's `register_translations`.
 - [x] Built and published 1.0.5. Crewly imports it from the package (^1.0.5); its `TEMPORARY` copy
-  is deleted.
+      is deleted.
 
 ## `ngx-organization` 1.0.2: the app's own content in the detail panel — published 2026-11-17
 
@@ -50,7 +70,7 @@ scratchpad so we don't lose track between sessions. Update as items land or prio
   to any depth; jobs under departments only. "People and occupancies are not organisation nodes":
   a person occupies a job for a date range.
 - `OrgItem.occupancies` (on a `JOB`): `OrgOccupancy` `{ id, personId, name, startDate, endDate,
-  links }`, the people holding it on the chart's date (the API picks it). The card shows the
+links }`, the people holding it on the chart's date (the API picks it). The card shows the
   first; the panel adds "Since 1 Mar 2026" or "1 Mar – 31 Aug 2026" (`NGX_ORGANIZATION_TEXT.since`,
   optional so 1.0.0 overrides compile; dates in the page's `lang`).
 - The detail panel opens with the chart's injector (`ngx-modals`' `injector`), so a page-level

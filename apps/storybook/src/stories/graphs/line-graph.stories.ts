@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { LineGraph } from '@wiltech-labs/ngx-graphs';
-import { empty, manyCategories, marketShare, quarterlySales } from './graph-samples';
+import { empty, manyCategories, marketShare, quarterlySales, weeklyScore } from './graph-samples';
 
 const meta: Meta<LineGraph> = {
   title: 'ngx-graphs/LineGraph',
@@ -45,6 +45,19 @@ export const SingleSeries: Story = {
 export const ManyCategories: Story = {
   name: 'Many categories',
   args: { graphDef: manyCategories },
+};
+
+export const MissingValues: Story = {
+  name: 'Missing values, bounded scale',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`null` leaves a gap (a lone value gets a marker) and a dash in the table; `max(5)` ends the axis at the top of the scale.',
+      },
+    },
+  },
+  args: { graphDef: weeklyScore },
 };
 
 export const EmptyData: Story = {

@@ -84,5 +84,7 @@ GraphsText>`, added 2026-09-30), not a hardcoded string — the one piece of thi
 
 - All 8 non-mixed chart.js chart types covered: `BarGraph`, `LineGraph`, `PieGraph`,
   `DoughnutGraph`, `PolarAreaGraph`, `RadarGraph`, `BubbleGraph`, `ScatterGraph`.
-- Not yet published to npm — under development.
-- No consumers yet.
+- Published; 1.0.1 adds missing values (`null` in a series: no mark, a gap in a line, a dash in the
+  table, skipped by the summary) and `GraphDef.max` (the value axis ends there, from 0; bar, line,
+  radar). `graphOptions()` takes it as `valueMax`.
+- Consumers: Crewly (absence, pay transparency, staff surveys, check-ins).

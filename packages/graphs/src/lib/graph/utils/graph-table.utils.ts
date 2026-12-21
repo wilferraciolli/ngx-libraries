@@ -7,12 +7,15 @@ export interface GraphTable {
   rows: (string | number)[][];
 }
 
+/** What the data table shows for a missing value. */
+const MISSING = '–';
+
 export function toGraphTable(graphDef: GraphDef): GraphTable {
   return {
     columns: ['', ...graphDef.series.map((series) => series.label)],
     rows: graphDef.labels.map((label, index) => [
       label,
-      ...graphDef.series.map((series) => series.data[index]),
+      ...graphDef.series.map((series) => series.data[index] ?? MISSING),
     ]),
   };
 }
@@ -42,13 +45,18 @@ export function summarizeGraph(graphDef: GraphDef): string {
   const name = graphDef.title ?? 'Chart';
   if (graphDef.series.length === 1) {
     const [series] = graphDef.series;
-    const pairs = graphDef.labels.map((label, index) => ({ label, value: series.data[index] }));
+    // Missing values (null) are neither the highest nor the lowest; they are counted apart.
+    const pairs = graphDef.labels
+      .map((label, index) => ({ label, value: series.data[index] }))
+      .filter((pair): pair is { label: string; value: number } => typeof pair.value === 'number');
     if (!pairs.length) {
       return `${name}: no data.`;
     }
     const high = pairs.reduce((a, b) => (b.value > a.value ? b : a));
     const low = pairs.reduce((a, b) => (b.value < a.value ? b : a));
-    return `${name}: ${series.label} across ${pairs.length} categories. Highest ${high.label} (${high.value}), lowest ${low.label} (${low.value}).`;
+    const missing = graphDef.labels.length - pairs.length;
+    const gaps = missing ? `, ${missing} without a value` : '';
+    return `${name}: ${series.label} across ${graphDef.labels.length} categories${gaps}. Highest ${high.label} (${high.value}), lowest ${low.label} (${low.value}).`;
   }
   const names = graphDef.series.map((series) => series.label).join(', ');
   return `${name}: ${graphDef.series.length} series (${names}) across ${graphDef.labels.length} categories. See the data table for values.`;

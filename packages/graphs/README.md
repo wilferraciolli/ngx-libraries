@@ -123,15 +123,38 @@ protected readonly clusterSizes = pointGraphConfig()
 ```typescript
 interface GraphSeries {
   label: string;
-  data: number[];
+  data: (number | null)[]; // null: no value for that label
 }
 
 interface GraphDef {
   labels: string[]; // categories (bar/line/radar axes) or slice labels (pie/doughnut/polarArea)
   series: GraphSeries[];
   title?: string;
+  max?: number; // where the value axis ends (bar, line, radar)
 }
 ```
+
+### Missing values
+
+Pass `null` where a label has no value (too few answers to show, nothing recorded that week): a bar
+graph draws no bar, a line graph leaves a gap (a lone value between two gaps gets a marker), and the
+data table shows a dash. Never pass 0 for "missing": it draws as a real zero. The canvas summary
+skips missing values and says how many there are.
+
+```ts
+protected readonly mood = graphConfig()
+  .labels(['3 Nov', '10 Nov', '17 Nov', '24 Nov'])
+  .series('Team mood', [3.6, null, 3.4, 3.9])
+  .max(5)
+  .title('Team mood, 1 to 5')
+  .build();
+```
+
+### A bounded value axis
+
+`max()` ends the value axis at the top of a bounded measure (100 for a percentage, 5 for a 1-to-5
+score), from 0, so 75% isn't drawn near the top just because it's the largest value. Bar, line and
+radar graphs; without it the axis fits the data.
 
 ## `PointGraphDef`
 
@@ -165,7 +188,8 @@ colours:
   A canvas can't read CSS variables, so `GraphThemeService` resolves them and every graph redraws
   when the colour scheme, or the app's theme class/attribute on `<html>`/`<body>`, changes.
 - **Marks:** columns ≤ 24px with 4px rounded tops and a square baseline; 2px lines; a 2px
-  surface-coloured gap between slices and ring around points; horizontal grid only on bar/line.
+  surface-coloured gap between slices and ring around points; horizontal grid only on bar/line, at
+  most six ticks up the value axis; category labels level, some left out when they don't fit.
 - **Legend only when there's more than one thing to tell apart.** A single series is named by the
   graph's `title`, which renders as the figure caption.
 - **Accessible:** the canvas has an `aria-label` summary, and a collapsed **Show data** table lists
@@ -222,7 +246,7 @@ src/
 
 ## Status
 
-Not yet published to npm — under development.
+Published. 1.0.1 adds missing values (`null`) and a bounded value axis (`max`).
 
 ## Publishing
 

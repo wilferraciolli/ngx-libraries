@@ -30,6 +30,22 @@ export const manyCategories = graphConfig()
 
 export const empty = graphConfig().labels([]).title('No data yet').build();
 
+// A 1-to-5 score by week, with weeks too few answered to show (null): gaps, never zeros.
+export const weeklyScore = graphConfig()
+  .labels(['3 Nov', '10 Nov', '17 Nov', '24 Nov', '1 Dec', '8 Dec', '15 Dec', '22 Dec'])
+  .series('Team mood', [3.6, 3.8, null, 3.4, null, 4.1, null, 3.9])
+  .max(5)
+  .title('Team mood, 1 to 5')
+  .build();
+
+// A percentage per team, one team too small to show.
+export const shareAgreeing = graphConfig()
+  .labels(['Front office', 'Housekeeping', 'Kitchen', 'Spa'])
+  .series('Agree (%)', [72, 58, null, 81])
+  .max(100)
+  .title('Agreeing, by team')
+  .build();
+
 export const clusterSizes = pointGraphConfig()
   .series('Cluster A', [
     { x: 10, y: 10, r: 10 },

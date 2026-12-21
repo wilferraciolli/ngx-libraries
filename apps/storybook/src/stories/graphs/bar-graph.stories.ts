@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { BarGraph } from '@wiltech-labs/ngx-graphs';
-import { empty, manyCategories, marketShare, quarterlySales } from './graph-samples';
+import { empty, manyCategories, marketShare, quarterlySales, shareAgreeing } from './graph-samples';
 
 const meta: Meta<BarGraph> = {
   title: 'ngx-graphs/BarGraph',
@@ -45,6 +45,19 @@ export const SingleSeries: Story = {
 export const ManyCategories: Story = {
   name: 'Many categories',
   args: { graphDef: manyCategories },
+};
+
+export const BoundedPercentage: Story = {
+  name: 'Bounded percentage, one missing',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`max(100)` keeps 81% short of the top; the team with no value (`null`) has no bar and a dash in the table.',
+      },
+    },
+  },
+  args: { graphDef: shareAgreeing },
 };
 
 export const EmptyData: Story = {
