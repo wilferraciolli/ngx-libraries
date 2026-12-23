@@ -3,28 +3,36 @@
 Working notes on what's outstanding across the monorepo. Not published anywhere, just a
 scratchpad so we don't lose track between sessions. Update as items land or priorities shift.
 
-## `ngx-surveys` 1.0.1: surveys about anything — built 2026-12-21, not published
+## `ngx-notifications` 1.0.1: the unread count can be translated — published 2026-12-23
+
+The panel's "6 unread" was fixed in English, so it showed on Crewly's Greek and Nepali screens.
+`NotificationsText` now has an optional `unread`; apps that don't give it see no change.
+
+- [x] Published 1.0.1 from `packages/notifications/dist` (2026-12-23).
+- [x] Crewly: `^1.0.1`, and `unread` in its three languages (checked on screen, not committed yet).
+
+## `ngx-surveys` 1.0.1: surveys about anything — published 2026-12-21
 
 1.0.0 (published 2026-12-21) went up from the source folder: no `fesm2022/` or `types/`, and
 `"@wiltech-labs/ngx-forms": "file:../forms/dist"` in its dependencies, so it can't be installed. npm
 never reuses a version, so 1.0.1 is the same code, built. The source `package.json` now has a
 `prepublishOnly` (`scripts/publish-from-dist.js`) that stops `npm publish` outside `dist/`.
 
-- [ ] Build (after `ngx-forms`) and publish 1.0.1 from `packages/surveys/dist`, then deprecate 1.0.0:
-      `npm deprecate @wiltech-labs/ngx-surveys@1.0.0 "Published from the source folder: use 1.0.1"`.
+- [x] Published 1.0.1 from `packages/surveys/dist` (2026-12-21).
 - [ ] The same `prepublishOnly` on the other packages, if wanted (none has it yet).
 
 Extracted from Crewly's staff surveys (the user, 2026-12-21: "more than just on this app ... a survey
-for anything really"), as the Angular side of `wiltech-labs-surveys` (py-libraries, also 1.0.0, also
-unpublished). Five components: `SurveyAnswerForm` and `SurveyQuestionInput` (answering, on a phone
+for anything really"), as the Angular side of `wiltech-labs-surveys` (py-libraries,
+1.0.0). Five components: `SurveyAnswerForm` and `SurveyQuestionInput` (answering, on a phone
 first), `SurveyQuestionList` and `SurveyQuestionEditor` (a draft's questions, on `ngx-forms`),
 `SurveyQuestionResult` (one question's results). Words through `NGX_SURVEYS_TEXT` (partial, English by
 default); colours through `--ngx-surveys-*`. Stories under `ngx-surveys/` in Storybook; a row in the
 conventions' library table.
 
-- [ ] Crewly switches to it with `wiltech-labs-surveys`: its `question-input`, `question-result`,
-      `forms/question-form` and the inside of `survey-answer` and `survey-questions` go; its
-      translations fill `NGX_SURVEYS_TEXT`. The switch is drafted and checked against this package.
+- [x] Crewly switched to it with `wiltech-labs-surveys` (2026-12-21, uncommitted there): its
+      `question-input`, `question-result` and `forms/question-form` went, `survey-answer` and
+      `survey-questions` wrap this package's form and list, and its translations fill `NGX_SURVEYS_TEXT`
+      (`surveysText()`). Rendered against the old pages: the same, bar a taller empty question box.
 - Later, as an app needs them: kinds beyond the four (with `wiltech-labs-surveys`), a group-results
   table, a showcase page.
 

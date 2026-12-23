@@ -4,6 +4,9 @@ export interface NotificationsText {
   /** The trigger button's accessible name — receives the current unread count. */
   triggerLabel: (unreadCount: number) => string;
   panelTitle: string;
+  /** The line under the panel's title, shown while anything is unread. Optional, so texts written
+   *  before 1.0.1 still compile: left out, it stays English. */
+  unread?: (unreadCount: number) => string;
   loading: string;
   empty: string;
   error: string;
@@ -14,10 +17,11 @@ export interface NotificationsText {
   close: string;
 }
 
-export const DEFAULT_NOTIFICATIONS_TEXT: NotificationsText = {
+export const DEFAULT_NOTIFICATIONS_TEXT: Required<NotificationsText> = {
   triggerLabel: (unreadCount) =>
     unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications',
   panelTitle: 'Notifications',
+  unread: (unreadCount) => `${unreadCount} unread`,
   loading: 'Loading…',
   empty: 'No notifications.',
   error: 'Something went wrong loading notifications.',

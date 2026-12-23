@@ -118,6 +118,32 @@ interface NotificationsConfig<TNotification> {
 `unreadCount` is whatever your `fetchNotifications()` returns — this package never inspects an
 item's fields to guess which ones are unread.
 
+### Translating it
+
+Every word comes from `NGX_NOTIFICATIONS_TEXT`, English until you provide it:
+
+```ts
+{
+  provide: NGX_NOTIFICATIONS_TEXT,
+  useFactory: () => {
+    const translations = inject(TranslationsService);
+    return (): NotificationsText => ({
+      triggerLabel: (count) => translations.t('notifications.trigger', { count }),
+      panelTitle: translations.t('notifications.title'),
+      unread: (count) => translations.t('notifications.unread', { count }), // since 1.0.1
+      loading: translations.t('notifications.loading'),
+      empty: translations.t('notifications.empty'),
+      error: translations.t('notifications.error'),
+      action: translations.t('notifications.open'),
+      dismiss: translations.t('notifications.dismiss'),
+      close: translations.t('notifications.close'),
+    });
+  },
+}
+```
+
+`unread` is the line under the panel's title. It's optional: left out, it stays "6 unread".
+
 ## Layout
 
 ```
@@ -132,7 +158,7 @@ src/
 
 ## Status
 
-Not yet published to npm — under development.
+1.0.1 is on npm. It adds the `unread` text, which was fixed in English.
 
 ## Publishing
 

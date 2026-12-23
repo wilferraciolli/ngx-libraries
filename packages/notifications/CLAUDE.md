@@ -105,10 +105,11 @@ src/
   know a notification's field names. No projected template falls back to a raw `{{ notification |
 json }}` dump inside the panel — clearly a debug view, not a real empty state; almost every real
   usage should project its own `<ng-template let-notification>`.
-- Text (`panelTitle`/`loading`/`empty`/`error`/`dismiss`/`close`/`triggerLabel`) comes from
+- Text (`panelTitle`/`unread`/`loading`/`empty`/`error`/`dismiss`/`close`/`triggerLabel`) comes from
   `NGX_NOTIFICATIONS_TEXT`, the same resolver-function pattern as `NGX_GRAPHS_TEXT`/`NGX_CHAT_TEXT`
   — override it (e.g. wired to `ngx-translations`) to translate it; leave it unset and it stays
-  English.
+  English. `unread` (1.0.1) is optional, so adding it broke no app's texts; a text added later should
+  be optional too, with its English default.
 
 ## Status
 
@@ -123,5 +124,5 @@ json }}` dump inside the panel — clearly a debug view, not a real empty state;
   count drops), the X button dismisses without opening, Escape closes the panel, and both light and
   emulated dark `prefers-color-scheme` render correctly (all colours resolve through `--mat-sys-*`).
   No console errors in any of these checks.
-- Not yet published to npm — under development.
-- No consumers yet within this monorepo.
+- 1.0.1 (the `unread` text) is on npm.
+- First consumer: Crewly's bell, in English, Greek and Nepali.

@@ -38,7 +38,7 @@
       <div class="NotificationsWidget-headerText">
         <h2 class="NotificationsWidget-title">{{ text().panelTitle }}</h2>
         @if (notifications.unreadCount() > 0) {
-          <p class="NotificationsWidget-subtitle">{{ notifications.unreadCount() }} unread</p>
+          <p class="NotificationsWidget-subtitle">{{ unreadLabel() }}</p>
         }
       </div>
       <button

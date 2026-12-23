@@ -16,7 +16,10 @@ import {
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 
-import { NGX_NOTIFICATIONS_TEXT } from '../../config/notifications-text.token.js';
+import {
+  DEFAULT_NOTIFICATIONS_TEXT,
+  NGX_NOTIFICATIONS_TEXT,
+} from '../../config/notifications-text.token.js';
 import { NotificationsService } from '../../services/notifications.service.js';
 
 /**
@@ -66,6 +69,9 @@ export class NotificationsWidget<TNotification = unknown> {
   protected readonly isOpen = signal(false);
   protected readonly triggerLabel = computed(() =>
     this.text().triggerLabel(this.notifications.unreadCount()),
+  );
+  protected readonly unreadLabel = computed(() =>
+    (this.text().unread ?? DEFAULT_NOTIFICATIONS_TEXT.unread)(this.notifications.unreadCount()),
   );
 
   protected toggle(): void {

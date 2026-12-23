@@ -1,6 +1,6 @@
 {
   "name": "@wiltech-labs/ngx-notifications",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared Angular notification bell — polling-based, fully app-pluggable (you supply fetch/dismiss/open), Material-free (CDK Overlay for the panel).",
   "license": "Apache-2.0",
   "sideEffects": false,
